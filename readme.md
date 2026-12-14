@@ -1,7 +1,37 @@
 # Battlemod - Ashita v4 port (Phoenix XI)
 
+## What this addon does
+Battlemod is a chat-log formatter. It reads the combat/action packets your client already receives and rewrites the battle text in your chat log so it is shorter and easier to read:
+
+- Condenses multi-target messages into one line (e.g. one AoE line instead of one line per mob).
+- Combines repeated damage lines against the same target and can sum the damage.
+- Cancels duplicate consecutive lines.
+- Lets you recolor battle text and filter messages by actor (you, party, alliance, others, monsters) and per job.
+- Optionally shows crafting results early.
+
+What it does NOT do:
+
+- No automation of any kind - it never casts, uses abilities, targets, or moves.
+- Sends nothing to the server and never modifies or injects outgoing packets.
+- Only changes how text is displayed on your own client. To do this it hides some incoming battle-message packets locally (so the original line is not printed) and prints its condensed line instead; nothing is changed server-side.
+
+This is Byrth's Battlemod 3.31 (maintainer SnickySnacks) ported from Ashita v3 to Ashita v4. Combat log logic is unchanged; see [CHANGES.md](CHANGES.md) for every file that was changed.
+
+## Files / DLLs
+This addon is 100% Lua source. It uses **no compiled DLLs or native modules** - the lpack C module used by the original was replaced with a plain-Lua unpacker (`windower/pack.lua`). Every file the addon loads is in this repository.
+
+## Download
+Grab the latest zip from the [Releases page](../../releases/latest), extract it, and place the `battlemod` folder in `Ashita\addons\`.
+
+## Screenshots
+Screenshots are in the [`media/`](media/) folder.
+
+| Before (default chat log) | After (Battlemod) |
+|---|---|
+| ![Before](media/before.png) | ![After](media/after.png) |
+
 ## Install
-1. Copy this `battlemod` folder to `Ashita\addons\battlemod\` (the main file must be `Ashita\addons\battlemod\battlemod.lua`).
+1. Download the zip from Releases (or copy this repo) and place the `battlemod` folder at `Ashita\addons\battlemod\` (the main file must be `Ashita\addons\battlemod\battlemod.lua`).
 2. In game: `/addon load battlemod`
 3. Optional: add `/addon load battlemod` to your `scripts\default.txt` to load it automatically.
 
