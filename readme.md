@@ -26,9 +26,13 @@ Grab the latest zip from the [Releases page](../../releases/latest), extract it,
 ## Screenshots
 Screenshots are in the [`media/`](media/) folder.
 
-| Before (default chat log) | After (Battlemod) |
-|---|---|
-| ![Before](media/before.png) | ![After](media/after.png) |
+**Before - default chat log (Battlemod unloaded):**
+
+![Before](media/before.png)
+
+**After - Battlemod loaded (condensed, color-coded actor → target lines):**
+
+![After](media/after.png)
 
 ## Install
 1. Download the zip from Releases (or copy this repo) and place the `battlemod` folder at `Ashita\addons\battlemod\` (the main file must be `Ashita\addons\battlemod\battlemod.lua`).
